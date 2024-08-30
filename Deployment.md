@@ -1,5 +1,3 @@
-## Deployment
-
 This repository uses GitHub Actions to automate the build and deployment process for the application. The following section explains the purpose of each workflow file and how they work together to handle deployment. The workflow file can be found under the .github folder
 
 ## Workflow Files
