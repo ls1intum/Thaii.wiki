@@ -18,13 +18,26 @@ This file defines the workflow to build Docker containers for the application. T
 
 ### 2. `deploy_docker.yml`
 
-This file defines the workflow for deploying the Docker containers to the production environment. It is dependent on the successful completion of the `build_docker.yml` workflow.
+This file defines the workflow for deploying the Docker containers to the production environment. It is dependent on the successful completion of the `build_docker.yml` workflow. To connect to the VM the script uses the following secrets stored at `Settings > Secrets and variables > Actions`:
+- `SERVER_DOMAIN`: Domain of the VM to which you want to connect to (eg. ma-mang.ase.cit.tum.com).
+- `SERVER_USER`: User created on the VM which has permissions to create folders and run commands on the VM.
+- `SSH_KEY`: Private SSH key to establish a connection to the VM.
+
+The following variables are used to enable a connection between GitHub and a VM running on the TUM's servers with a proxy gateway. Those variables are automatically set:
+- `DEPLOYMENT_GATEWAY_HOST`
+- `DEPLOYMENT_GATEWAY_USER`
+- `DEPLOYMENT_GATEWAY_SSH_KEY`
+- `DEPLOYMENT_GATEWAY_PORT`
 
 #### Key Steps:
 
-1. **Checkout Code**: Retrieves the codebase to use for deployment configuration.
+1. **Connect to VM and Stop Docker Container**: Execute docker compose down to stop the container for the deployment.
+2. **Checkout Code**: Retrieves the codebase to use for deployment configuration.
+3. **Copy Docker Compose File to VM**: Copy the compose.yml file from the root directory to the VM for later execution.
+4. **Copy Letsencrypt Directory to VM**: Copy the acme.json and the traefik.yml to the VM. These files are necessary to create a certificate to establish a TLS connection ([LetsEncrypt](https://letsencrypt.org/de/))
+5. **Setting Up Environment Variables**: Adds the environment variables specified in [How to Setup](https://github.com/ls1intum/Thaii/wiki/How-to-Setup) to a .env file on the VM. You must define the varibales before at `Settings > Secrets and variables > Actions` as secrets.
 2. **Pull Docker Images**: Pulls the built Docker images from the registry.
-3. **Deploy to Production**: Deploys the Docker containers to the production environment using the specified configuration.
+3. **Deploy to Production**: Deploys the Docker containers to the production environment using the specified configuration by running docker compose.
 4. **Notify on Success/Failure**: Sends an email notification upon successful deployment or failure.
 
 #### Inputs:
@@ -50,7 +63,7 @@ This file (`prod.yml`) combines the build and deployment workflows into a single
 ## How to Use These Workflows
 
 1. **Set Up Secrets**:
-   Make sure the required secrets (such as Docker registry credentials, server credentials, etc.) are added to the repository settings under `Settings > Secrets and variables > Actions`. These secrets are necessary for authenticating and performing operations like Docker image builds and deployments.
+   Make sure the required secrets are added to the repository settings under `Settings > Secrets and variables > Actions`. These secrets are necessary for authenticating and performing operations like Docker image builds and deployments. These secrets include all environment variables for the server defined in [How to Setup](https://github.com/ls1intum/Thaii/wiki/How-to-Setup) and the `SERVER_DOMAIN`, `SERVER_USER`, `SSH_KEY` used in the `deploy_docker` workflow.
 
 2. **Modify Configurations**:
    Update the `docker-compose` configurations, image tags, environment variables, or any other parameters in `build_docker.yml` and `deploy_docker.yml` according to your project’s requirements.
