@@ -21,10 +21,13 @@ The project is structured into the following folders:
 
 ## Client
 This section provides an overview of the client's folder structure inside the `./client/src` folder.
-- **/api**: 
-- **/assets**:
-- **/components**:
-- **/constants**:
-- **/helpers**:
-- **/services**:
-- **/types**:
+- **/api**: This folder contains files to send and receive requests from the server. 
+- **/assets**: This folder contains static images.
+- **/components**: This folder contains the components displayed to the users. The folder is divided into the main components which are also divided into subfolders for the sub components.
+- **/constants**: This folder contains files with static values such as the themes with the defined colors. 
+- **/helpers**: This folder contains helper functions for other files.
+- **/services**: This folder contains files to process the server responses from the /api files and handle errors. The components can directly use the functions in this files to access or manipulate the data. 
+- **/types**: This folder contains all custom types for parameters and elements in the components. As the project is using Typescript it is important to create types in order to ensure type saftey. 
+
+## Server
+This section provides an overview of the client's folder structure inside the `./server` folder. 
