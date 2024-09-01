@@ -35,5 +35,7 @@ This section provides an overview of the client's folder structure inside the `.
 - **/deployment_management**: This application handles functionalities for the deployment. This includes the creation of a superuser on the deployment if there is no superuser in place.
 - **/insights**: This application contains all functionlities to calculate the metrics shown on the dashboard.
 - **/interactions**: This application contains all functionalities to log the interaction of the users with the system. This includes the model for the EventLog
-- **/
-
+- **/pages**: This application contains all models and functionalities for the pages. This includes the pages and tags.
+- **/templates**: This folder contains all static files like the template for activation email in the user registration
+- **/users**: This application handles the registration process of an user including the account creation and the account activation template.
+- **/server**: This application includes all settings of the server. The 'settings.py'-file includes all settings of the server including CORS, database setup etc.
