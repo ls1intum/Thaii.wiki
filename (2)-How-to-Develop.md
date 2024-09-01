@@ -30,4 +30,7 @@ This section provides an overview of the client's folder structure inside the `.
 - **/types**: This folder contains all custom types for parameters and elements in the components. As the project is using Typescript it is important to create types in order to ensure type saftey. 
 
 ## Server
-This section provides an overview of the client's folder structure inside the `./server` folder. 
+This section provides an overview of the client's folder structure inside the `./server` folder. The server is divided into different applications responsible for a feature of the system respectively. The applications consist of a 'model.py'-file which contains all models necessary for the feature, a 'serializers.py'-file which validates the structure of the data, a 'urls.py' defining the endpoints for the feature and a 'views.py' which orchestrates the requests and creates the responses. 
+- **/chat**: This application contains all models and functionalities for the chats. This includes the chats, messages and labels.
+- **/deployment_management**: This application handles functionalities for the deployment. This includes the creation of a superuser on the deployment if there is no superuser in place.
+- **/insights**: 
