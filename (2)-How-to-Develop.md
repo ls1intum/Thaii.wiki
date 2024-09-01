@@ -39,3 +39,7 @@ This section provides an overview of the client's folder structure inside the `.
 - **/templates**: This folder contains all static files like the template for activation email in the user registration
 - **/users**: This application handles the registration process of an user including the account creation and the account activation template.
 - **/server**: This application includes all settings of the server. The 'settings.py'-file includes all settings of the server including CORS, database setup etc.
+
+# Libraries
+
+## Client
