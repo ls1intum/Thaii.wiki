@@ -27,6 +27,7 @@ This section provides an overview of the client's folder structure inside the `.
 - **/constants**: This folder contains files with static values such as the themes with the defined colors. 
 - **/helpers**: This folder contains helper functions for other files.
 - **/services**: This folder contains files to process the server responses from the /api files and handle errors. The components can directly use the functions in this files to access or manipulate the data. 
+- **/states**: This folder contains all global variables of the client. The files define the global variables and initialize them with a default value on startup.
 - **/types**: This folder contains all custom types for parameters and elements in the components. As the project is using Typescript it is important to create types in order to ensure type saftey. 
 
 ## Server
@@ -45,3 +46,14 @@ This section provides an overview of the client's folder structure inside the `.
 ## Client
 ### **[React Query](https://tanstack.com/query/latest/docs/framework/react/overview)**
 For data fetching and caching we use the React Query library. It simplifies the process of fetching, caching, synchronizing, and updating server-side data, allowing us to handle asynchronous operations more efficiently. React Query offers features like automatic caching, background updates, and request deduplication, which help reduce redundant network requests and enhance application performance. We emphasize the usage of React Query for server requests which occur often and on components which are reloaded regulary. This enables us to keep the load of the server to a minimum.
+
+### **[Zustand](https://zustand-demo.pmnd.rs/)**
+We use Zustand to manage our global states. The global states can be found in the '/states' folder of the client. It uses a simple store pattern based on JavaScript functions and hooks, allowing you to define your state, update it, and access it from anywhere within your application. If you change a variable please check where the variable is used before to avoid errors and undesired behavior by components.
+
+### **[MaterialUI](https://mui.com/material-ui/), [React Feather](https://feathericons.com/) and [Recharts](https://recharts.org/en-US/)**
+We use MaterialUI as component library. We recommend to use and customize the provided components in order to keep a consistent system design. For a responsive user interface please use the 'Grid' component. For a consistent font type and size use the 'Typography' component. For icons we use the React Feather library for icons and the Recharts library for charts and graphs.
+
+### **[Error Boundary](https://legacy.reactjs.org/docs/error-boundaries.html)**
+It is important to use the Error Boundary library when using sub components in a component. This library catches errors anywhere in the child component tree, log those errors, and display a fallback UI instead of the component tree that crashed. Error boundaries help manage errors in React applications by preventing a whole app from crashing due to an error in a specific part of the UI. 
+
+## Server
