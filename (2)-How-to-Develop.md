@@ -43,3 +43,5 @@ This section provides an overview of the client's folder structure inside the `.
 # Libraries
 
 ## Client
+###**[React Query](https://tanstack.com/query/latest/docs/framework/react/overview)**
+For data fetching and caching we use the React Query library. It simplifies the process of fetching, caching, synchronizing, and updating server-side data, allowing us to handle asynchronous operations more efficiently. React Query offers features like automatic caching, background updates, and request deduplication, which help reduce redundant network requests and enhance application performance. We emphasize the usage of React Query for server requests which occur often and on components which are reloaded regulary. This enables us to keep the load of the server to a minimum.
