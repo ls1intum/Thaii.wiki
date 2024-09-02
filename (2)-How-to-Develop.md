@@ -64,6 +64,6 @@ We use the default user management provided by the Django framework for the regi
 ### **[OpenAI](https://platform.openai.com/docs/overview)**
 We use the OpenAI to generate the responses to the chatbot prompts by the user. The application can only handle textual output. Thus we use the [GPT-3.5 Turbo](https://platform.openai.com/docs/models/gpt-3-5-turbo) model for the generation. 
 
-### **[Exchangelib](https://pypi.org/project/exchangelib/)
+### **[Exchangelib](https://pypi.org/project/exchangelib/)**
 We use an Microsoft Exchange mailbox to send the account activiation emails to the user. Thereby the environment variable 'DEFAULT_FROM_EMAIL' defined the exchange mailbox from which to send emails. This mailbox is the sender of the emails. To send emails with this library from this mailbox you have to authenticate with an email account which has access to this mailbox. The environment variables 'EMAIL_HOST_USER' and 
 'EMAIL_HOST_PASSWORD' define the email address and the password of the email account with access to the mailbox.
