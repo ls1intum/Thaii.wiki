@@ -57,3 +57,5 @@ We use MaterialUI as component library. We recommend to use and customize the pr
 It is important to use the Error Boundary library when using sub components in a component. This library catches errors anywhere in the child component tree, log those errors, and display a fallback UI instead of the component tree that crashed. Error boundaries help manage errors in React applications by preventing a whole app from crashing due to an error in a specific part of the UI. 
 
 ## Server
+
+### **[OpenAI](https://platform.openai.com/docs/overview)**:
