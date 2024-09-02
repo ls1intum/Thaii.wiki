@@ -31,7 +31,7 @@ This section provides an overview of the client's folder structure inside the `.
 - **/types**: This folder contains all custom types for parameters and elements in the components. As the project is using Typescript it is important to create types in order to ensure type saftey. 
 
 ## Server
-This section provides an overview of the client's folder structure inside the `./server` folder. The server is divided into different applications responsible for a feature of the system respectively. The applications consist of a 'model.py'-file which contains all models necessary for the feature, a 'serializers.py'-file which validates the structure of the data, a 'urls.py' defining the endpoints for the feature and a 'views.py' which orchestrates the requests and creates the responses. 
+This section provides an overview of the client's folder structure inside the `./server` folder. The server is divided into different applications responsible for a feature of the system respectively. The applications consist of a 'model.py'-file which contains all models necessary for the feature, a 'serializers.py'-file which validates the structure of the data, a 'urls.py' defining the endpoints for the feature and a 'views.py' which orchestrates the requests and creates the responses. Some of the application have a 'service' folder which provides reusable functions for the views. 
 - **/chat**: This application contains all models and functionalities for the chats. This includes the chats, messages and labels.
 - **/deployment_management**: This application handles functionalities for the deployment. This includes the creation of a superuser on the deployment if there is no superuser in place.
 - **/insights**: This application contains all functionlities to calculate the metrics shown on the dashboard.
@@ -58,4 +58,10 @@ It is important to use the Error Boundary library when using sub components in a
 
 ## Server
 
-### **[OpenAI](https://platform.openai.com/docs/overview)**:
+### **[User Authentication](https://docs.djangoproject.com/en/5.1/topics/auth/)**
+We use the default user management provided by the Django framework for the registration, login and role management of users. This also inlcudes the generation of JWT to ensure safe communication between client and server.
+
+### **[OpenAI](https://platform.openai.com/docs/overview)**
+We use the OpenAI to generate the responses to the chatbot prompts by the user. The application can only handle textual output. Thus we use the [GPT-3.5 Turbo](https://platform.openai.com/docs/models/gpt-3-5-turbo) model for the generation. 
+
+### **
