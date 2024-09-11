@@ -67,3 +67,14 @@ We use the OpenAI to generate the responses to the chatbot prompts by the user. 
 ### **[Exchangelib](https://pypi.org/project/exchangelib/)**
 We use an Microsoft Exchange mailbox to send the account activiation emails to the user. Thereby the environment variable 'DEFAULT_FROM_EMAIL' defined the exchange mailbox from which to send emails. This mailbox is the sender of the emails. To send emails with this library from this mailbox you have to authenticate with an email account which has access to this mailbox. The environment variables 'EMAIL_HOST_USER' and 
 'EMAIL_HOST_PASSWORD' define the email address and the password of the email account with access to the mailbox.
+
+## Architecture
+
+### Client Subsystem
+![subsystem_decomposition_client (1)](https://github.com/user-attachments/assets/d6a81c04-6fec-43fd-bcf7-0d4978bbff8c)
+
+### Server Subsystem
+![subsystem_decomposition_server](https://github.com/user-attachments/assets/cddee726-f24e-49ad-a203-0a3b0c5b602b)
+
+### Database Schema
+![data_persisting_model (1)](https://github.com/user-attachments/assets/386c52db-d6fd-4fac-bd34-8391b627acb9)
