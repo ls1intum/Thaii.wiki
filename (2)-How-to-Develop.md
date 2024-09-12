@@ -71,10 +71,14 @@ We use an Microsoft Exchange mailbox to send the account activiation emails to t
 ## Architecture
 
 ### Client Subsystem
+This image illustrates the subsystem decomposition of the client. The client is developed using the React library with TypeScript and is divided into two layers. The user interface layer manages user interactions with the system, containing all components presented to the user through the interface. The service layer handles communication between the client and the server, enabling the client to send structured and authorized requests to the server.
 ![subsystem_decomposition_client (1)](https://github.com/user-attachments/assets/d6a81c04-6fec-43fd-bcf7-0d4978bbff8c)
 
 ### Server Subsystem
+This image shows the server divided into its subsystems. The server, based on the Django framework, is structured into three layers. The _Web Layer_ provides the system's endpoints to receive requests, defining the REST API. It handles the authorization checks and sends the requests to the corresponding views in the _View Layer_. The _View Layer_ processes the incoming requests. It handles the logic for interpreting the requests and determining the appropriate response The _Model Layer_ defines the data structure and allows the accessing of the data stored on the database. In line with our goal of achieving a closed architecture, each layer can only access the layer directly below it.
 ![subsystem_decomposition_server](https://github.com/user-attachments/assets/cddee726-f24e-49ad-a203-0a3b0c5b602b)
 
 ### Database Schema
+In this section, we discuss how the system manages data persistence throughout its lifecycle. The system utilizes the relational database management system (RDBMS) PostgreSQL, which structures data into tables with defined relationships. PostgreSQL allows for querying and manipulating data using SQL, ensuring efficient and organized data management. 
+The persisted data can be inserted or manipulated either through the server or directly in the admin panel by a superuser acting as a database administrator. Upon deployment, the system defines an initial superuser to ensure administrative access. This superuser has the authority to create additional superusers as needed.
 ![data_persisting_model (1)](https://github.com/user-attachments/assets/386c52db-d6fd-4fac-bd34-8391b627acb9)
